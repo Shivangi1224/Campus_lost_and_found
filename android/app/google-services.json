@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "714862517260",
+    "project_id": "campus-lost-found-be6a6",
+    "storage_bucket": "campus-lost-found-be6a6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:714862517260:android:0cdf8fe4aa290d7b68e229",
+        "android_client_info": {
+          "package_name": "com.example.lost_and_found"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkAv09X8cAnejJ-h_5nH8vVEG2KBOvZwc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
