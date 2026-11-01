@@ -2,6 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/claim.dart';
 import 'auth_providers.dart';
+import '../models/post.dart';
+import 'post_providers.dart';
 
 /// Claims made on one post (which the post owner reviews).
 final claimsForPostProvider =
@@ -55,3 +57,19 @@ class ClaimActions {
 }
 
 final claimActionsProvider = Provider<ClaimActions>((ref) => ClaimActions());
+
+/// How many claims are waiting for the user's decision (My posts tab badge).
+final pendingCountProvider = Provider<int>((ref) {
+  final posts = ref
+      .watch(myPostsProvider)
+      .maybeWhen(data: (p) => p, orElse: () => <Post>[]);
+  var total = 0;
+  for (final post in posts) {
+    total += ref.watch(claimsForPostProvider(post.id)).maybeWhen( // posts is the list of posts
+      data: (claims) => claims.where((c) => c.isPending).length, // checks whether it is pending or not
+      // then total gets updated with total +=
+      orElse: () => 0,
+    );
+  }
+  return total;
+});

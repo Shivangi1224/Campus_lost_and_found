@@ -6,7 +6,7 @@ A mobile app for college students where students can post things they lost or fo
 
 ## 📖 Overview
 
-On campus, things get lost all the time: ID cards, calculators, water bottles, bags. People put up messages in group chats, but they get buried quickly.
+On campus, things get lost all the time: ID cards, calculators, water bottles, bags. Students put up messages in group chats, but they get buried quickly.
 
 This app puts everything in one place:
 
@@ -88,7 +88,7 @@ lib/
     └── format.dart            date format and user name helpers
 ```
 
-The idea is simple: **screens** only show things, **providers** (Riverpod) hold the data and the actions, and **Firebase** stores everything. Screens never talk to Firebase directly.
+**Screens** only show things, **Providers** (Riverpod) hold the data and the actions, and **Firebase** stores everything. Screens never talk to Firebase directly.
 
 ---
 
@@ -138,8 +138,6 @@ claims/{claimId}
     status        → "pending", "accepted" or "rejected"
     createdAt
 ```
-
-A few things worth knowing:
 
 - The document ID in `users` is the person's Firebase Auth UID.
 - `ownerId` and `claimantId` link the data to the logged-in user. The security rules use them to decide who is allowed to do what.
@@ -214,7 +212,7 @@ This app is tested by me on an Android emulator (Pixel 8), with two different ac
 
 ### 1️⃣ Get the code
 ```bash
-git clone <YOUR-REPOSITORY-URL>
+git clone https://github.com/Shivangi1224/Campus_lost_and_found.git
 cd lost_and_found
 flutter pub get
 ```
@@ -256,5 +254,6 @@ No passwords or private keys are in this repository. The file `firebase_options.
 
 ---
 
-
-_Thanks for checking out Campus Lost and Found! ✨_
+<p align="center">
+  _Thanks for checking out Campus Lost and Found!_ ✨
+</p>
