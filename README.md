@@ -15,6 +15,7 @@ This app puts everything in one place:
 - 🙋 Send a **claim** on an item ("this is mine" or "I found it")
 - ✅ The owner checks the claims and **accepts or rejects** them
 - 🏁 When the item is returned, the post is marked **resolved**
+- 🔔 A badge on the **My posts** tab shows how many claims are still waiting for your decision
 
 All the data is stored online in Firebase, so every student sees the same live data. Nobody can edit or delete someone else's posts, because the database has its own security rules.
 
@@ -142,6 +143,8 @@ claims/{claimId}
 - The document ID in `users` is the person's Firebase Auth UID.
 - `ownerId` and `claimantId` link the data to the logged-in user. The security rules use them to decide who is allowed to do what.
 - In this the name and the post title are copied into claims and posts (`ownerName`, `claimantName`, `postTitle`). The rules don't let people read each other's profiles, and copying means the app doesn't need an extra read.
+
+---
 
 ### 🔐 Security rules
 
